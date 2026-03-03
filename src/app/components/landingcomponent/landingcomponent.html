@@ -1,0 +1,163 @@
+<!-- HERO SECTION -->
+<section class="hero">
+  <div class="container">
+    <h1>5 Smart Strategies to Unlock Retail Distribution Success in India</h1>
+    <p>
+      Download our free guide to strengthen your distribution network,
+      improve visibility, and accelerate revenue growth.
+    </p>
+    <button class="cta-btn" (click)="scrollToForm()">Download Now</button>
+  </div>
+</section>
+
+
+<!-- INTRODUCTION SECTION -->
+<section class="intro">
+  <div class="container">
+    <h2>Why Retail Distribution Strategy Matters</h2>
+    <p>
+      India’s retail market is rapidly expanding with increasing demand,
+      digital transformation, and evolving supply chain dynamics.
+      However, managing distributors, inventory, and sales visibility
+      remains a major challenge.
+    </p>
+    <p>
+      A structured distribution strategy ensures efficiency, scalability,
+      and sustainable revenue growth.
+    </p>
+  </div>
+</section>
+
+
+<!-- BENEFITS SECTION -->
+<section class="benefits">
+  <div class="container">
+    <h2>What You Will Learn</h2>
+
+    <div class="benefit-grid">
+      <div class="benefit-card">
+        <h3>Strengthen Distribution Network</h3>
+        <p>Build a scalable and high-performing distributor ecosystem.</p>
+      </div>
+
+      <div class="benefit-card">
+        <h3>Improve Inventory & Sales Visibility</h3>
+        <p>Track real-time stock movement and performance insights.</p>
+      </div>
+
+      <div class="benefit-card">
+        <h3>Optimize Supply Chain Efficiency</h3>
+        <p>Reduce delays, eliminate bottlenecks, and enhance operations.</p>
+      </div>
+
+      <div class="benefit-card">
+        <h3>Empower Distributors</h3>
+        <p>Enable revenue growth with structured support systems.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- LEAD CAPTURE FORM SECTION -->
+<section class="form-section" #formSection id="leadForm">
+  <div class="container form-container">
+
+    <div class="form-left">
+      <h2>Download Your Free Guide</h2>
+      <p>Fill in your details to access the exclusive distribution strategy guide.</p>
+    </div>
+
+    <div class="form-right">
+      <form [formGroup]="leadForm" (ngSubmit)="submitForm()">
+
+        <!-- First Name -->
+        <input type="text" placeholder="First Name" formControlName="firstName" />
+        <div class="error" *ngIf="leadForm.get('firstName')?.touched && leadForm.get('firstName')?.invalid">
+          First Name is required
+        </div>
+
+        <!-- Last Name -->
+        <input type="text" placeholder="Last Name" formControlName="lastName" />
+        <div class="error" *ngIf="leadForm.get('lastName')?.touched && leadForm.get('lastName')?.invalid">
+          Last Name is required
+        </div>
+
+        <!-- Company Name -->
+        <input type="text" placeholder="Company Name" formControlName="companyName" />
+        <div class="error" *ngIf="leadForm.get('companyName')?.touched && leadForm.get('companyName')?.invalid">
+          Company Name is required
+        </div>
+
+        <!-- Work Email -->
+        <input type="email" placeholder="Work Email" formControlName="workEmail" />
+        <div class="error" *ngIf="leadForm.get('workEmail')?.touched && leadForm.get('workEmail')?.errors?.['required']">
+          Work Email is required
+        </div>
+        <div class="error" *ngIf="leadForm.get('workEmail')?.touched && leadForm.get('workEmail')?.errors?.['email']">
+          Invalid Email Address
+        </div>
+
+        <!-- Job Title -->
+        <input type="text" placeholder="Job Title" formControlName="jobTitle" />
+        <div class="error" *ngIf="leadForm.get('jobTitle')?.touched && leadForm.get('jobTitle')?.invalid">
+          Job Title is required
+        </div>
+
+       <!-- Number of Employees -->
+<select formControlName="employees">
+  <option value="" disabled selected>Number of Employees</option>
+  <option value="1-50">1 - 50 employees</option>
+  <option value="51-300">51 - 300 employees</option>
+  <option value="301-2000">301 - 2,000 employees</option>
+  <option value="2001-4500">2,001 - 4,500 employees</option>
+  <option value="4501-9999">4,501 - 9,999 employees</option>
+  <option value="10000+">10,000+ employees</option>
+</select>
+
+
+
+        <!-- Country -->
+        <input type="text" placeholder="Country/Region" formControlName="country" />
+        <div class="error" *ngIf="leadForm.get('country')?.touched && leadForm.get('country')?.invalid">
+          Country/Region is required
+        </div>
+
+        <!-- Consent -->
+        <div class="consent">
+          <input type="checkbox" formControlName="consent" />
+          <label>
+            I agree to the Privacy Policy and consent to processing my data.
+          </label>
+        </div>
+        <div class="error" *ngIf="leadForm.get('consent')?.touched && leadForm.get('consent')?.invalid">
+          You must accept the privacy policy.
+        </div>
+
+        <!-- Submit Button -->
+        <button type="submit" [disabled]="loading">
+          <span *ngIf="!loading">Download Now</span>
+          <span *ngIf="loading">Submitting...</span>
+        </button>
+
+        <!-- Success Message -->
+        <div class="success-message" *ngIf="successMessage">
+          {{ successMessage }}
+        </div>
+
+      </form>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="container">
+    <p>© 2026 Retail Distribution Guide. All rights reserved.</p>
+    <a href="#">Privacy Policy</a> |
+    <a href="#">Terms of Use</a> |
+    <a href="#">Contact Us</a>
+  </div>
+</footer>
